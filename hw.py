@@ -5,9 +5,10 @@ import seaborn as sns
 from sklearn.datasets import load_iris
 #data = load_iris()
 df = pd.read_csv("data.csv")
-flower = pd.DataFrame(df.data, columns = df.feature_names)
+flower = df
 print(flower.head())
-flower["species"] =df.target
+mapping = {"setosa":0,"versicolor":1,"virginica":2}
+flower["species"] =flower["species"].str.lower().str.strip().map(mapping)
 X= flower[["sepal_length", "sepal_width"]]
 
 Y= flower["species"]
@@ -21,7 +22,7 @@ lin_model.fit(X_train, Y_Train)
 from sklearn.metrics import mean_squared_error
 Y_test_predict = lin_model.predict(X_Test)
 
-rmse_lin_model = (np.sqrt(mean_squared_error(Y_test_predict)))
+rmse_lin_model = (np.sqrt(mean_squared_error(Y_Test,Y_test_predict)))
 print("THe RMSE in cae of multivariable regression is ", rmse_lin_model)
 
 from sklearn.preprocessing import PolynomialFeatures
