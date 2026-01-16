@@ -2,12 +2,14 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-
+from sklearn.datasets import load_iris
+#data = load_iris()
 df = pd.read_csv("data.csv")
 flower = pd.DataFrame(df.data, columns = df.feature_names)
 print(flower.head())
-flower["species"] = df.target
-X= flower[["sepal_length","sepal_width"]]
+flower["species"] =df.target
+X= flower[["sepal_length", "sepal_width"]]
+
 Y= flower["species"]
 from sklearn.model_selection import train_test_split
 X_train, X_Test, Y_Train, Y_Test = train_test_split(X,Y, test_size=.2, random_state=5)
@@ -27,7 +29,7 @@ poly_feature = PolynomialFeatures(degree = 2)
 X_train_poly = poly_feature.fit_transform(X_train)
 poly_model = LinearRegression()
 poly_model.fit(X_train_poly,Y_Train)
-X_test_poly = poly_feature.fit_transform(X_Test)
+X_test_poly = poly_feature.transform(X_Test)
 Y_test_predict_poly = poly_model.predict(X_test_poly)
 rmse_poly_model = np.sqrt(mean_squared_error(Y_Test,Y_test_predict_poly))
 print("The RMSE in case of multivariable regression is ", rmse_poly_model)
